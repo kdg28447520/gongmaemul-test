@@ -448,7 +448,18 @@
   /* ══════════════════════════════════════════
      6. 초기화
      ══════════════════════════════════════════ */
+  // 소싱 상품 요약(상단 KPI)은 소싱 계산기 전용 값이라 이 두 화면에서는 감춘다
+  function syncSummary() {
+    const id = (location.hash || "").replace("#", "");
+    const bar = document.querySelector(".summary");
+    if (bar) bar.style.display = (id === "insight" || id === "listing") ? "none" : "";
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
+    syncSummary();
+    window.addEventListener("hashchange", syncSummary);
+    $$(".nav-item").forEach((b) => b.addEventListener("click", () => setTimeout(syncSummary, 0)));
+
     renderSnapshot();
     buildChannelRows();
 
