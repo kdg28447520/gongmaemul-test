@@ -430,3 +430,8 @@ input[type="color"] { width: 100%; height: 38px; padding: 3px; border: 1px solid
   .sidebar, .topbar, .hamburger, .btn, .chip { display: none !important; }
   .shell { margin: 0; }
 }
+
+/* 무료 인사이트 채널 계산기 — 좁은 입력칸에서도 값이 전부 보이도록 숫자 스피너 제거 */
+#inChBody input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+#inChBody input[type="number"]::-webkit-outer-spin-button,
+#inChBody input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
