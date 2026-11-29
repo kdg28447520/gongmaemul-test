@@ -9,7 +9,7 @@
 <meta property="og:title" content="동곤 헬프스토어 PRO">
 <meta property="og:description" content="실측 단가 DB 기반 소싱 판정·광고 분석·마진 누수·상세페이지·GEO·셀러 캘린더.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="./styles.css?v=10">
+<link rel="stylesheet" href="./styles.css?v=11">
 <script>
 /* 오류 계측: 브라우저 콘솔 오류를 이 배열에 모아 검수할 수 있게 한다 */
 window.__hsErrors = [];
@@ -58,6 +58,15 @@ window.addEventListener("unhandledrejection", function (e) { window.__hsErrors.p
     <button class="nav-item" data-view="niche" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.3L20 9.2l-4 3.7.9 5.9L12 16l-4.9 2.8.9-5.9-4-3.7 5.8-.9L12 3Z"/></svg>
       <span>틈새 키워드 &amp; 캘린더</span>
+    </button>
+    <div class="nav-label">쿠팡 실무</div>
+    <button class="nav-item" data-view="insight" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/><path d="M3.5 9h17"/></svg>
+      <span>무료 인사이트</span><span class="nav-tag">위너·유입·지역</span>
+    </button>
+    <button class="nav-item" data-view="listing" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l2 2 4-4"/><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 17h8"/></svg>
+      <span>리스팅 100점 · 리뷰</span>
     </button>
     <div class="nav-label">관리</div>
     <button class="nav-item" data-view="store" type="button">
@@ -947,7 +956,182 @@ window.addEventListener("unhandledrejection", function (e) { window.__hsErrors.p
               <tbody id="a8RuleBody"></tbody>
             </table>
           </div>
-          <p class="note" style="margin-top:10px">기본값은 2026-11-14에 확인한 판매자 가이드·API 문서 기준입니다(쿠팡 100자 · 네이버 100자 · ESM+ 100byte · 토스 100자·허용 특수문자). 마켓 정책은 바뀌므로 등록 직전 판매자센터 화면을 함께 확인하세요.</p>
+          <p class="note" style="margin-top:10px">기본값은 2026-11-30에 다시 확인한 판매자 가이드·정책 기준입니다(쿠팡 정책 120자·권장 80자·입력칸 100자 · 네이버 100자 · ESM+ 100byte · 토스 100자·허용 특수문자). 마켓 정책은 바뀌므로 등록 직전 판매자센터 화면을 함께 확인하세요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 6-1. 무료 인사이트 (위너·유입·지역) ═══════════ -->
+  <section class="view" id="view-insight" data-title="무료 인사이트 (위너·유입·지역)" data-sub="쿠팡 상품페이지에서 무료로 읽히는 값만 모아 공헌이익·특가·리뷰 판단까지 계산합니다. WING 전용 지표는 비워 둡니다.">
+    <div class="card">
+      <div class="card-h"><h2>늘봄상회 쿠팡 4종 실측 스냅샷</h2><span class="right badge gray" id="inStamp">불러오는 중</span></div>
+      <div class="kpi-grid" id="inKpi">
+        <div class="kpi-cell"><span>페이지 직접 확인</span><b id="inKpiLive">—</b><small>나머지는 확인 불가</small></div>
+        <div class="kpi-cell"><span>상품평 합계</span><b id="inKpiReviews">—</b><small>표시된 상품평 수</small></div>
+        <div class="kpi-cell"><span>평균 공헌이익</span><b id="inKpiContrib">—</b><small>실결제가 − 원가 − 수수료</small></div>
+        <div class="kpi-cell"><span>10% 특가 주의</span><b id="inKpiPromo">—</b><small>마진율 15% 미만</small></div>
+      </div>
+      <div class="card-b">
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>SKU</th><th>노출상품명</th><th class="num">실결제가</th><th class="num">상품평</th><th>상태</th><th class="num">공헌이익</th><th class="num">10% 특가</th><th>검사</th></tr></thead>
+            <tbody id="inSnapBody"><tr><td colspan="8" class="note">스냅샷을 불러오는 중입니다.</td></tr></tbody>
+          </table>
+        </div>
+        <div class="callout warn" id="inWarnBox" style="margin-top:12px" hidden></div>
+        <p class="note" id="inSource" style="margin-top:10px"></p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="stack">
+        <div class="card">
+          <div class="card-h"><h2>무료로 볼 수 있는 것</h2><span class="hint">상품페이지 공개값</span></div>
+          <div class="card-b"><ul class="blist">
+            <li><b>노출상품명·판매가·쿠폰</b> — 지금 화면의 실결제가를 그대로 읽습니다.</li>
+            <li><b>상품평 수·평점·사진 후기</b> — 다만 "동일 상품 다른 판매자 리뷰"가 섞여 표시될 수 있습니다.</li>
+            <li><b>품절·판매중, 배송 예정일, 판매자</b> — 판매 상태와 도착 예정일.</li>
+            <li><b>아이템위너</b> — 상품페이지에는 배지가 없고 검색결과에서만 보입니다. 그래서 이 표에는 '배지 없음'으로만 적습니다.</li>
+          </ul></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2>쿠팡 WING 전용</h2><span class="right badge gray">외부 수집 불가</span></div>
+          <div class="card-b">
+            <div class="tbl-wrap"><table class="tbl"><thead><tr><th>지표</th><th>왜 여기 없나</th></tr></thead><tbody id="inWingBody"><tr><td colspan="2" class="note">불러오는 중입니다.</td></tr></tbody></table></div>
+            <div class="callout info" style="margin-top:10px">이 네 칸은 WING 비즈니스 인사이트에서만 값이 나옵니다. 이 화면은 그 값을 추정하거나 예시 숫자로 채우지 않습니다.</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2>읽는 법</h2><span class="hint">스냅샷 기준</span></div>
+          <div class="card-b"><ol class="olist" id="inHowList"><li class="note">불러오는 중입니다.</li></ol></div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="card">
+          <div class="card-h"><h2>채널별 외부 유입 손익</h2><span class="hint">주문·광고비를 직접 넣어 비교</span></div>
+          <div class="card-b">
+            <div class="row-3">
+              <div class="field"><label for="inPrice">공통 판매가</label><div class="unit"><input id="inPrice" type="number" min="0" step="100" value="21900"><i>원</i></div></div>
+              <div class="field"><label for="inSupply">공통 원가</label><div class="unit"><input id="inSupply" type="number" min="0" step="100" value="12900"><i>원</i></div></div>
+              <div class="field"><label for="inShip">공통 배송·포장</label><div class="unit"><input id="inShip" type="number" min="0" step="100" value="0" placeholder="건당"><i>원</i></div></div>
+            </div>
+            <div class="tbl-wrap" style="margin-top:12px">
+              <table class="tbl">
+                <thead><tr><th>채널</th><th class="num">주문</th><th class="num">광고비</th><th class="num">수수료 %</th><th class="num">매출</th><th class="num">기여이익</th><th class="num">주문당</th><th class="num">비중</th></tr></thead>
+                <tbody id="inChBody"></tbody>
+              </table>
+            </div>
+            <div class="callout info" id="inChNote" style="margin-top:12px">주문 수는 각 채널 판매자 화면에서 확인한 값만 넣으세요. 0으로 두면 그 채널은 계산에서 빠집니다.</div>
+            <p class="note" style="margin-top:8px">수수료 기본값은 11/27 감사표에서 역산한 실효율입니다(당근 3.30% · 토스 1.76% · 스마트스토어 6.63% · 쿠팡 11.66%). 스레드는 직접 거래라 0으로 두었습니다.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h2>주문 지역 집중도</h2><span class="hint">주문 목록 붙여넣기</span></div>
+          <div class="card-b">
+            <div class="field">
+              <label for="inOrders">주문 목록 <span class="q">주소 열이 있으면 나머지는 있어도 됩니다</span></label>
+              <textarea id="inOrders" rows="6" placeholder="주문번호,주소,수량,결제금액&#10;예) 20261130001,경기도 안산시 상록구 성호로16길 13,1,21900"></textarea>
+            </div>
+            <div class="strip" style="margin-top:10px">
+              <button class="btn primary" id="inOrdersRun" type="button">집계</button>
+              <button class="btn" id="inOrdersTemplate" type="button">머리글 넣기</button>
+              <button class="btn ghost" id="inOrdersClear" type="button">지우기</button>
+            </div>
+            <p class="note" id="inOrdersStatus" style="margin-top:8px">쉼표·탭·세로줄 어느 구분자도 됩니다. 개인정보(이름·전화)는 넣지 말고 주소만 쓰세요.</p>
+            <div class="tbl-wrap" style="margin-top:12px">
+              <table class="tbl"><thead><tr><th>시·도</th><th class="num">주문</th><th class="num">수량</th><th class="num">금액</th><th class="num">비중</th></tr></thead>
+                <tbody id="inSidoBody"><tr><td colspan="5" class="note">집계 전입니다.</td></tr></tbody></table>
+            </div>
+            <div class="tbl-wrap" style="margin-top:12px">
+              <table class="tbl"><thead><tr><th>시·군·구</th><th class="num">주문</th><th class="num">금액</th><th class="num">비중</th></tr></thead>
+                <tbody id="inSigunguBody"><tr><td colspan="4" class="note">집계 전입니다.</td></tr></tbody></table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 6-2. 리스팅 100점 · 리뷰 게이트 ═══════════ -->
+  <section class="view" id="view-listing" data-title="리스팅 100점 · 리뷰 게이트" data-sub="5항목 × 20점 자가점검과, 리뷰 1건 2,420원 기준 10건 손익 게이트를 계산합니다.">
+    <div class="card">
+      <div class="tabs" id="lsTabs">
+        <button class="active" data-lstab="score" type="button">리스팅 100점</button>
+        <button data-lstab="review" type="button">리뷰 게이트</button>
+      </div>
+
+      <div class="card-b" id="lsPaneScore">
+        <div class="grid-2">
+          <div class="stack">
+            <div class="card" style="box-shadow:none">
+              <div class="card-h"><h2>5항목 입력</h2><span class="hint">자료 05 · 항목당 20점</span></div>
+              <div class="card-b">
+                <label class="check-item"><input type="checkbox" id="lsOta"><span>OTA Fill — 필수 표기·구매옵션(중량/수량)이 실제 상품과 일치</span></label>
+                <div class="row-2" style="margin-top:8px">
+                  <div class="field"><label for="lsAttrs">추천 속성 수</label><input id="lsAttrs" type="number" min="0" max="20" step="1" value="0"></div>
+                  <div class="field"><label for="lsTags">검색 태그 수</label><input id="lsTags" type="number" min="0" max="20" step="1" value="0"></div>
+                </div>
+                <div class="row-2" style="margin-top:10px">
+                  <div class="field"><label for="lsImages">이미지 장수</label><input id="lsImages" type="number" min="0" max="10" step="1" value="0"></div>
+                  <div class="field"><label for="lsBrand">브랜드</label>
+                    <select id="lsBrand"><option value="0">브랜드 없음(비브랜드)</option><option value="1">포장 표기와 일치</option></select>
+                  </div>
+                </div>
+                <p class="note" style="margin-top:10px">없는 브랜드를 만들지 않습니다. 브랜드가 없으면 '비브랜드'로 등록하고 이 항목은 0점으로 둡니다.</p>
+              </div>
+            </div>
+            <div class="callout info">광고비를 늘리기 전에 이 점수부터 채우는 순서입니다. 90점 이상이면 광고를 켜도 되는 상태로 봅니다.</div>
+          </div>
+          <div class="stack">
+            <div class="card">
+              <div class="card-h"><h2>점수</h2><span class="right badge gray" id="lsGrade">0점</span></div>
+              <div class="card-b">
+                <div class="bar" id="lsBar"></div>
+                <div class="tbl-wrap">
+                  <table class="tbl"><thead><tr><th>항목</th><th class="num">점수</th><th>판정</th></tr></thead>
+                    <tbody id="lsBody"></tbody></table>
+                </div>
+                <div class="callout" id="lsNote" style="margin-top:12px">항목을 입력하면 점수와 할 일이 나옵니다.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-b hidden" id="lsPaneReview">
+        <div class="grid-2">
+          <div class="stack">
+            <div class="card" style="box-shadow:none">
+              <div class="card-h"><h2>리뷰 이벤트 조건</h2><span class="hint">1건 2,200원 + VAT</span></div>
+              <div class="card-b">
+                <div class="row-2">
+                  <div class="field"><label for="lrContrib">주문당 기여이익</label><div class="unit"><input id="lrContrib" type="number" min="0" step="100" placeholder="예: 6446"><i>원</i></div></div>
+                  <div class="field"><label for="lrUnits">목표 리뷰 건수</label><div class="unit"><input id="lrUnits" type="number" min="1" step="1" value="10"><i>건</i></div></div>
+                </div>
+                <p class="note" style="margin-top:10px">리뷰 이벤트 1건 = 2,200원(VAT 별도) → <b>2,420원</b>. 10건이면 24,200원입니다. 실제 주문 고객이 50자 이상 + 사진/영상으로 써야 하고, 별점·긍정 여부는 조건이 될 수 없습니다.</p>
+              </div>
+            </div>
+            <div class="callout warn">동봉 카드는 "5점 후기 → 3,000원", 기프티콘·포인트, "좋은 후기 부탁" 모두 금지입니다. 교환·반품 창구만 적으세요.</div>
+          </div>
+          <div class="stack">
+            <div class="card">
+              <div class="card-h"><h2>10건 손익 게이트</h2><span class="right badge gray" id="lrBadge">대기</span></div>
+              <div class="card-b">
+                <div class="tbl-wrap"><table class="tbl"><tbody id="lrBody">
+                  <tr><td class="note">기여이익을 넣으면 계산됩니다.</td></tr>
+                </tbody></table></div>
+                <div class="callout" id="lrNote" style="margin-top:12px">기여이익이 2,420원 이상이어야 리뷰를 사는 게 손해가 아닙니다.</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-h"><h2>오늘 4종 판정</h2><span class="hint">스냅샷 공헌이익 기준</span></div>
+              <div class="tbl-wrap"><table class="tbl"><thead><tr><th>SKU</th><th class="num">기여이익</th><th class="num">10건 손익</th><th>판정</th></tr></thead>
+                <tbody id="lrSkuBody"><tr><td colspan="4" class="note">불러오는 중입니다.</td></tr></tbody></table></div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -990,9 +1174,11 @@ window.addEventListener("unhandledrejection", function (e) { window.__hsErrors.p
 
 <!-- 자산 캐시 무효화: 파일을 고칠 때마다 아래 ?v= 값을 올린다 (GitHub Pages CDN 10분 캐시) -->
 <script src="./data.js?v=6"></script>
+<script src="./data/insight_snapshot.js?v=1"></script>
 <script src="./store.js?v=5"></script>
 <script src="./app.js?v=5"></script>
 <script src="./tools.js?v=7"></script>
-<script src="./all8.js?v=6"></script>
+<script src="./all8.js?v=7"></script>
+<script src="./insight.js?v=1"></script>
 </body>
 </html>

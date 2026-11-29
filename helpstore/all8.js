@@ -8,7 +8,7 @@
   const KQ = "hs_all8_queue_v1";
   const KP = "hs_all8_preset_v1";
   const KM = "hs_all8_market_v1";
-  const KR = "hs_all8_rules_v1";
+  const KR = "hs_all8_rules_v2";
   const KIMG = "hs_all8_img_v1";
 
   const rd = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v === null ? d : v; } catch (e) { return d; } };
@@ -49,10 +49,10 @@
 
   /* ── 8대 마켓 정의 ── */
   const MARKETS = [
-    { id: "coupang", short: "쿠팡", name: "쿠팡 (윙)", nameMax: 100, byteMax: 0, noAd: true,
+    { id: "coupang", short: "쿠팡", name: "쿠팡 (윙)", nameMax: 120, byteMax: 0, noAd: true,
       cols: ["등록상품명", "노출상품명", "카테고리코드", "판매가", "재고수량", "배송방법", "대표이미지", "고시정보", "상품URL"],
-      rule: "노출상품명 최대 100자(2024-04-03 150→100). 상품명에 배송·광고 문구·특수문자 금지.",
-      src: "쿠팡 Open API 공지 2024-03-27" },
+      rule: "정책 120자·권장 80자(입력칸 100자). 공백 포함 120자 상한, 앞 40자에 유형·핵심 스펙. 배송·광고 문구·특수문자 금지.",
+      src: "쿠팡 상품명 정책 2025-10-18 개정 · 2026-09-18 특수문자 보완" },
     { id: "naver", short: "네이버", name: "네이버 스마트스토어", nameMax: 100, byteMax: 0, noAd: true,
       cols: ["상품명", "카테고리", "판매가", "재고수량", "배송비", "대표이미지", "고시정보", "원산지", "상품URL"],
       rule: "상품명 최대 100자(50자 내외 권장). 혜택 정보는 상품명 대신 혜택 조건 탭에 입력.",
