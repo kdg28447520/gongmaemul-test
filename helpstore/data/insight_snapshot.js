@@ -1,7 +1,7 @@
 /* 자동 생성 — scripts/coupang_free_insight.py 가 만든다. 직접 고치지 말 것. */
 window.HS_INSIGHT = {
-  "generated_at": "2026-11-30T08:28:10+09:00",
-  "generated_label": "2026-11-30 08:28",
+  "generated_at": "2026-11-30T08:40:00+09:00",
+  "generated_label": "2026-11-30 08:40",
   "seller": "늘봄상회",
   "channel": "쿠팡(판매자배송)",
   "fee": {
@@ -13,8 +13,31 @@ window.HS_INSIGHT = {
     "capture": "gongmaemul-test/helpstore/data/insight_capture_2026-11-30.json",
     "captured_at": "2026-11-30T08:35:00+09:00",
     "method": "원격 브라우저로 쿠팡 상품페이지 직접 열람(화면 표시값)",
-    "direct_http": "직접 요청 미시도(캡처값 사용)",
-    "fetch_results": [],
+    "direct_http": "직접 요청 403 차단 — 캡처값 사용",
+    "fetch_results": [
+      {
+        "sku": "1호 엔비사과 5kg",
+        "status": 403,
+        "ok": false,
+        "error": "Access Denied — 서버 요청 차단"
+      },
+      {
+        "sku": "2호 레드키위 3kg",
+        "status": 403,
+        "ok": false,
+        "error": "Access Denied — 서버 요청 차단"
+      },
+      {
+        "sku": "3호 레드향 2kg",
+        "status": 403,
+        "ok": false,
+        "error": "Access Denied — 서버 요청 차단"
+      },
+      {
+        "sku": "4호 황금향 5kg",
+        "skipped": "노출상품ID 미확인"
+      }
+    ],
     "verified_live": "3/4종 상품페이지 직접 확인"
   },
   "items": [
