@@ -127,9 +127,9 @@
     body.innerHTML = CHANNELS.map((c) =>
       '<tr>' +
       '<td><b>' + esc(c.name) + '</b>' + (c.note ? '<br><span class="small">' + esc(c.note) + '</span>' : '') + '</td>' +
-      '<td class="num"><input class="inp" data-ch="ord" data-id="' + c.id + '" id="chOrd_' + c.id + '" type="number" min="0" step="1" value="0" style="width:74px;text-align:right"></td>' +
-      '<td class="num"><input class="inp" data-ch="ad" data-id="' + c.id + '" id="chAd_' + c.id + '" type="number" min="0" step="1000" value="0" style="width:88px;text-align:right"></td>' +
-      '<td class="num"><input class="inp" data-ch="fee" data-id="' + c.id + '" id="chFee_' + c.id + '" type="number" min="0" max="30" step="0.01" value="' + c.fee + '" style="width:66px;text-align:right"></td>' +
+      '<td class="num"><input class="inp" data-ch="ord" data-id="' + c.id + '" id="chOrd_' + c.id + '" type="number" min="0" step="1" value="0" style="width:62px;text-align:right"></td>' +
+      '<td class="num"><input class="inp" data-ch="ad" data-id="' + c.id + '" id="chAd_' + c.id + '" type="number" min="0" step="1000" value="0" style="width:78px;text-align:right"></td>' +
+      '<td class="num"><input class="inp" data-ch="fee" data-id="' + c.id + '" id="chFee_' + c.id + '" type="number" min="0" max="30" step="0.01" value="' + c.fee + '" style="width:54px;text-align:right"></td>' +
       '<td class="num" id="chRev_' + c.id + '">—</td>' +
       '<td class="num" id="chCon_' + c.id + '">—</td>' +
       '<td class="num" id="chPer_' + c.id + '">—</td>' +
