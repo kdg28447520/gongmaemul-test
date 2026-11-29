@@ -298,7 +298,7 @@
       ok++; qtySum += qty; amtSum += amt;
       if (!sidoAgg[reg.sido]) sidoAgg[reg.sido] = { orders: 0, qty: 0, amt: 0 };
       sidoAgg[reg.sido].orders++; sidoAgg[reg.sido].qty += qty; sidoAgg[reg.sido].amt += amt;
-      const key = reg.sido + " " + reg.sigungu;
+      const key = reg.sigungu === reg.sido ? reg.sido : reg.sido + " " + reg.sigungu;
       if (!sggAgg[key]) sggAgg[key] = { orders: 0, amt: 0 };
       sggAgg[key].orders++; sggAgg[key].amt += amt;
     }
