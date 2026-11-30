@@ -13,7 +13,7 @@ header.top .wrap { display: flex; align-items: center; height: 68px; }
 .hsearch:focus-within { border-color: #3182f6; background: #ffffff; }
 .hsearch input { border: none; background: transparent; font-size: 14px; color: #191f28; width: 100%; outline: none; font-family: inherit; }
 .hsearch .btn2 { background: #3182f6; color: #ffffff; font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
-nav.menu { margin-left: auto; }
+nav.menu { margin-left: auto; display: flex; align-items: center; gap: 18px; }
 nav.menu a { font-size: 14px; color: #4e5968; font-weight: 600; transition: color 0.15s; }
 nav.menu a:hover { color: #3182f6; }
 
