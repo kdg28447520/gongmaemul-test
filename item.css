@@ -1,0 +1,65 @@
+/* 물건 상세 페이지 전용 — style.css(목록·홈)와 분리. 2026-12-01 상세 스타일 유실 복구 */
+.wrap > .crumb { font-size: 13px; color: #8b95a1; margin: 18px 0 10px; line-height: 1.5; }
+.wrap > .crumb a { color: #6b7684; }
+.wrap > .crumb a:hover { color: #3182f6; }
+
+.wrap > .badge { display: inline-block; font-size: 12px; font-weight: 700; color: #4e5968; background: #e8f3ff; border-radius: 8px; padding: 4px 9px; margin: 0 4px 10px 0; }
+.wrap > .badge.red { color: #f04452; background: #ffeeee; }
+
+.wrap > h1 { font-size: 26px; font-weight: 800; color: #191f28; letter-spacing: -0.6px; line-height: 1.34; margin: 0 0 8px; }
+
+.spec-line { font-size: 14px; color: #6b7684; line-height: 1.6; margin-bottom: 16px; }
+
+.detail-top { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 18px; align-items: start; margin-bottom: 18px; }
+.detail-top .photo { background: #ffffff; border: 1px solid #e5e8eb; border-radius: 16px; overflow: hidden; }
+.detail-top .photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #f2f4f6; }
+.detail-top .photo .cap { font-size: 12px; color: #8b95a1; padding: 10px 12px; line-height: 1.5; border-top: 1px solid #f2f4f6; }
+
+.pricebox { background: #ffffff; border: 1px solid #e5e8eb; border-radius: 16px; padding: 6px 18px; }
+.pricebox .cell { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 13px 0; border-bottom: 1px solid #f2f4f6; }
+.pricebox .cell:last-child { border-bottom: 0; }
+.pricebox .cell .k { font-size: 13px; color: #8b95a1; white-space: nowrap; }
+.pricebox .cell .v { font-size: 17px; font-weight: 800; color: #191f28; text-align: right; }
+.pricebox .cell .v.sm { font-size: 14px; font-weight: 700; color: #4e5968; }
+.pricebox .cell .v.red { color: #f04452; }
+
+.blk { background: #ffffff; border: 1px solid #e5e8eb; border-radius: 16px; padding: 22px 20px; margin-bottom: 14px; }
+.blk h2 { font-size: 17px; font-weight: 800; color: #191f28; letter-spacing: -0.3px; margin-bottom: 12px; }
+.blk p { font-size: 14.5px; color: #333d4b; line-height: 1.72; }
+.blk p + p { margin-top: 10px; }
+.blk ul { list-style: none; }
+.blk ul li { position: relative; padding-left: 14px; font-size: 14.5px; color: #333d4b; line-height: 1.7; margin-bottom: 6px; }
+.blk ul li::before { content: ""; position: absolute; left: 2px; top: 10px; width: 4px; height: 4px; border-radius: 50%; background: #b0b8c1; }
+.blk .note2 { font-size: 13px; color: #6b7684; line-height: 1.7; }
+.blk .note2 a { color: #3182f6; font-weight: 600; }
+
+table.info { width: 100%; border-collapse: collapse; }
+table.info th, table.info td { text-align: left; font-size: 14px; padding: 11px 4px; border-bottom: 1px solid #f2f4f6; vertical-align: top; line-height: 1.55; }
+table.info tr:last-child th, table.info tr:last-child td { border-bottom: 0; }
+table.info th { width: 34%; color: #8b95a1; font-weight: 600; }
+table.info td { color: #191f28; font-weight: 600; word-break: break-all; }
+
+.blk .btn { display: inline-block; background: #3182f6; color: #ffffff; font-size: 15px; font-weight: 700; padding: 13px 24px; border-radius: 12px; }
+.blk .btn:hover { background: #2272eb; }
+
+.note { font-size: 12.5px; color: #8b95a1; line-height: 1.7; margin: 4px 0 20px; }
+
+.blk .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.blk .card { display: block; border: 1px solid #e5e8eb; border-radius: 14px; overflow: hidden; background: #ffffff; }
+.blk .card .ph { position: relative; }
+.blk .card .ph img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #f2f4f6; }
+.blk .card .ph .dd { position: absolute; left: 8px; top: 8px; font-size: 11px; font-weight: 700; color: #ffffff; background: rgba(25, 31, 40, 0.72); border-radius: 6px; padding: 3px 7px; }
+.blk .card .cb { padding: 12px 13px 14px; }
+.blk .card .nm { font-size: 14px; font-weight: 700; color: #191f28; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.blk .card .cs { font-size: 12px; color: #8b95a1; margin-top: 6px; line-height: 1.45; }
+.blk .card .cpr { font-size: 15px; font-weight: 800; color: #191f28; margin-top: 8px; }
+.blk .card .cpr .apsl { font-size: 11.5px; font-weight: 600; color: #8b95a1; margin-left: 4px; }
+
+@media (max-width: 720px) {
+  .wrap > h1 { font-size: 21px; }
+  .detail-top { grid-template-columns: 1fr; gap: 12px; }
+  .blk { padding: 18px 15px; border-radius: 14px; }
+  .blk .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .pricebox { padding: 4px 15px; }
+  .pricebox .cell .v { font-size: 16px; }
+}
