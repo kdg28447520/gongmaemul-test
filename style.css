@@ -13,7 +13,7 @@ header.top .wrap { display: flex; align-items: center; height: 68px; }
 .hsearch:focus-within { border-color: #3182f6; background: #ffffff; }
 .hsearch input { border: none; background: transparent; font-size: 14px; color: #191f28; width: 100%; outline: none; font-family: inherit; }
 .hsearch .btn2 { background: #3182f6; color: #ffffff; font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
-nav.menu { margin-left: auto; display: flex; align-items: center; gap: 18px; }
+nav.menu { margin-left: auto; }
 nav.menu a { font-size: 14px; color: #4e5968; font-weight: 600; transition: color 0.15s; }
 nav.menu a:hover { color: #3182f6; }
 
@@ -120,6 +120,16 @@ footer a { color: #4e5968; margin-right: 12px; }
 .ad-native-card { border-color: #cbd5e1 !important; }
 .ad-native-card:hover { border-color: #3b82f6 !important; box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.15) !important; transform: translateY(-3px); }
 
+/* Ad text panel — 광고 카드 이미지가 없거나 실패해도 정돈된 텍스트 카드로 보이게 (2026-11-19) */
+.ad-ph-txt { background: #f8fafc; display: flex; flex-direction: column; padding: 14px 16px; position: relative; }
+.ad-ph-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.ad-ph-top .dd { background: #ffffff; border: 1px solid #e5e8eb; color: #4e5968; font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 6px; }
+.ad-partner { color: #8b95a1; font-size: 10px; font-weight: 800; letter-spacing: 0.4px; }
+.ad-ph-mid { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; text-align: center; padding: 8px 0 4px; }
+.ad-ico { width: 44px; height: 44px; border-radius: 50%; background: #ffffff; border: 1px solid #e5e8eb; display: flex; align-items: center; justify-content: center; }
+.ad-brand { font-size: 17px; font-weight: 800; color: #191f28; line-height: 1.3; }
+.ad-tag { font-size: 11px; font-weight: 700; color: #6b7684; }
+
 /* Fold & Mobile 2-column grid */
 @media (max-width: 640px) {
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
@@ -149,11 +159,3 @@ aside .frow.on span { color: #1b64da; }
 .sorts span:hover { border-color: #c9ced6; }
 .sorts span.on { background: #191f28; border-color: #191f28; color: #ffffff; font-weight: 700; }
 @media (max-width: 900px) { .sortbar { margin-top: 4px; } }
-
-/* 상단 카테고리 탭 (2026-12-01 복구) */
-.tabs { background: #ffffff; border-bottom: 1px solid #e5e8eb; }
-.tabs .wrap { display: flex; align-items: center; gap: 22px; height: 50px; overflow-x: auto; }
-.tabs .wrap::-webkit-scrollbar { display: none; }
-.tabs a { font-size: 14px; font-weight: 600; color: #6b7684; white-space: nowrap; padding: 15px 0; border-bottom: 2px solid transparent; transition: color 0.15s; }
-.tabs a:hover { color: #191f28; }
-.tabs a.on { color: #191f28; border-bottom-color: #191f28; }
