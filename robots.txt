@@ -1,4 +1,31 @@
 User-agent: *
+# 공매물과 무관한 개인 도구·실험 페이지는 검색·광고 심사 대상에서 제외
+Disallow: /airbnb/
+Disallow: /ansan-bid/
+Disallow: /autoblog/
+Disallow: /autothread/
+Disallow: /b2g-calc/
+Disallow: /bidbot/
+Disallow: /boovibot/
+Disallow: /bulsaja/
+Disallow: /coin/
+Disallow: /coupang-studio/
+Disallow: /credits/
+Disallow: /daf/
+Disallow: /diablo2/
+Disallow: /fruit/
+Disallow: /growth-calc/
+Disallow: /helpstore/
+Disallow: /jalitji/
+Disallow: /link/
+Disallow: /mecha-ring/
+Disallow: /pokewatch/
+Disallow: /product-images/
+Disallow: /review/
+Disallow: /sabang/
+Disallow: /sixshop/
+Disallow: /tubeup/
+Disallow: /credits.html
 Allow: /
 
 # Generative Engine Optimization (GEO) AI Crawlers
