@@ -341,7 +341,7 @@ gtag('config', 'G-5BX965ZGDG');
 
 <footer><div class="wrap">
 공매물은 공공데이터포털이 제공하는 한국자산관리공사(캠코) 온비드 동산 물건 정보를 모아 보여주는 민간 안내 서비스로, 온비드·캠코와 무관합니다.<br>
-물건 정보 출처: 공공데이터포털 온비드 동산 물건목록 (기준 2026-12-02, 매시간 갱신되는 원본과 시차가 있을 수 있습니다). 사진은 각 공고의 썸네일이며, 권리자가 삭제를 요청하면 즉시 조치합니다. 문의 kdg2844@gmail.com<br>
+물건 정보 출처: 공공데이터포털 온비드 동산 물건목록 (기준 2026-12-14, 매시간 갱신되는 원본과 시차가 있을 수 있습니다). 사진은 각 공고의 썸네일이며, 권리자가 삭제를 요청하면 즉시 조치합니다. 문의 kdg2844@gmail.com<br>
 입찰 참가와 낙찰의 책임은 입찰자 본인에게 있으며, 최종 조건은 반드시 온비드 원공고에서 확인하세요. · <a href="about.html">서비스 안내</a> · <a href="guide/index.html">입찰 가이드</a> · <a href="calculator.html">총비용 계산기</a> · <a href="mailto:kdg2844@gmail.com">문의·의견 보내기</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a>
 </div></footer>
 <script defer src="chunks/img-1.js"></script><script defer src="chunks/img-2.js"></script><script defer src="chunks/img-3.js"></script><script defer src="chunks/img-4.js"></script><script defer src="chunks/img-5.js"></script><script defer src="chunks/img-6.js"></script><script defer src="chunks/img-7.js"></script><script defer src="chunks/img-8.js"></script><script defer src="chunks/img-9.js"></script><script defer src="chunks/img-10.js"></script><script defer src="chunks/img-11.js"></script><script defer src="chunks/img-12.js"></script><script defer src="chunks/img-13.js"></script><script defer src="chunks/img-14.js"></script><script defer src="chunks/img-15.js"></script><script defer src="chunks/img-16.js"></script><script defer src="chunks/img-17.js"></script><script defer src="chunks/img-18.js"></script><script defer src="chunks/img-19.js"></script><script defer src="chunks/img-20.js"></script><script defer src="chunks/img-21.js"></script><script defer src="chunks/img-22.js"></script><script defer src="chunks/img-23.js"></script><script defer src="chunks/img-24.js"></script><script defer src="chunks/img-25.js"></script><script defer src="chunks/img-26.js"></script>
@@ -355,7 +355,7 @@ function card(i){
  const d=(i.low&&i.apsl)?Math.round(100-i.low/i.apsl*100):null;
  let badges='<span class="bg blue">원공고 확인</span>'+(i.pvct==='Y'?'<span class="bg red">수의계약 가능</span>':'')+((d!==null&&d>=20)?'<span class="bg dark">감정가 -'+d+'%</span>':'');
  const spec=[i.seq?i.seq+'회차':null,i.loc||null,i.org||null].filter(Boolean).join(' · ');
- return '<a class="card" href="item/'+i.no+'.html">'+(i.hasImg?'<div class="ph"><img loading="lazy" data-no="'+i.no+'" alt=""><span class="dd">'+dday(i.en)+'</span></div>':'')+'<div class="cb"><div class="nm">'+esc2(i.name)+'</div><div class="cs">'+esc2(spec)+'</div><div class="cpr">'+(won(i.low)||esc2(i.lowRaw)||'가격 확인')+(i.apsl?' <span class="apsl">감정가 '+won(i.apsl)+'</span>':'')+'</div><div class="badges">'+badges+'</div></div></a>';
+ return '<a class="card" href="item/'+i.no+'.html">'+(i.hasImg?'<div class="ph" data-no="'+i.no+'"><span class="dd" data-en="'+esc2(i.en||'')+'">'+dday(i.en)+'</span></div>':'')+'<div class="cb"><div class="nm">'+esc2(i.name)+'</div><div class="cs">'+esc2(spec)+'</div><div class="cpr">'+(won(i.low)||esc2(i.lowRaw)||'가격 확인')+(i.apsl?' <span class="apsl">감정가 '+won(i.apsl)+'</span>':'')+'</div><div class="badges">'+badges+'</div></div></a>';
 }
 function priceOk(i){
  if(!state.price)return true; if(state.price==='none')return i.low==null;
@@ -423,7 +423,7 @@ function render(){
    pw.innerHTML = renderPagination(lst.length, state.page, PAGE_SIZE);
  }
 
- document.querySelectorAll("#grid img[data-no]").forEach(function(im){var b=(window.IMGMAP||{})[im.dataset.no];if(b){im.src="data:image/jpeg;base64,"+b;}else{var p=im.closest(".ph");if(p)p.style.display="none";}});
+ fillPhotos(document.getElementById("grid"));
  document.querySelectorAll(".ad-native-card img").forEach(function(im){im.onerror=function(){var p=im.closest(".ph");if(p)p.classList.add("ad-ph-txt");im.remove();};if(im.complete&&im.naturalWidth===0&&im.src){im.onerror();}});
 }
 
@@ -436,17 +436,30 @@ document.querySelectorAll(".frow").forEach(r => r.addEventListener("click", () =
 document.querySelectorAll("#sorts span").forEach(s => s.addEventListener("click", () => { document.querySelectorAll("#sorts span").forEach(x => x.classList.remove("on")); s.classList.add("on"); state.sort = s.dataset.sort; state.page = 1; render(); }));
 render();
 
-function refreshImages() {
-  if (!window.IMGMAP) return;
-  document.querySelectorAll('#grid img[data-no]').forEach(function(im){
-    var b = window.IMGMAP[im.dataset.no];
-    if (b && !im.src.startsWith('data:')) {
-      im.src = 'data:image/jpeg;base64,' + b;
-    }
+// 카드 사진: 무거운 통합 청크(img-*.js)에 있으면 바로, 없으면 물건별 청크(chunks/one/번호.js)를 그때 받아온다.
+// 사진이 없는 물건은 깨진 이미지 대신 '사진 없음' 타일로 남긴다.
+var PHOTO_TILE = 'url(data:image/jpeg;base64,';
+function fillPhotos(root) {
+  (root || document).querySelectorAll('.ph[data-no]').forEach(function(p) {
+    var no = p.dataset.no, b = (window.IMGMAP || {})[no];
+    if (b) { p.style.backgroundImage = PHOTO_TILE + b + ')'; p.classList.add('has-photo'); return; }
+    if (p.dataset.nophoto) { p.classList.add('noimg'); return; }
+    if (p.dataset.loading) return;
+    p.dataset.loading = '1';
+    var s = document.createElement('script');
+    s.src = 'chunks/one/' + no + '.js';
+    s.onload = function() {
+      var bb = (window.IMGMAP || {})[no];
+      if (bb) { p.style.backgroundImage = PHOTO_TILE + bb + ')'; p.classList.add('has-photo'); }
+      else { p.dataset.nophoto = '1'; p.classList.add('noimg'); }
+    };
+    s.onerror = function() { p.dataset.nophoto = '1'; p.classList.add('noimg'); };
+    document.head.appendChild(s);
   });
+  document.querySelectorAll('.ad-native-card img').forEach(function(im){im.onerror=function(){var p=im.closest('.ph');if(p)p.classList.add('ad-ph-txt');im.remove();};if(im.complete&&im.naturalWidth===0&&im.src){im.onerror();}});
 }
-window.addEventListener('load', refreshImages);
-setInterval(refreshImages, 1500);
+window.addEventListener('load', function() { fillPhotos(); });
+setInterval(function() { fillPhotos(); }, 2000);
 
 document.addEventListener('click', function(e) {
   var a = e.target.closest('a[href*="iryan.kr"]');

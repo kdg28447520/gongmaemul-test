@@ -69,14 +69,15 @@ aside select:focus, aside input:focus { border-color: #3182f6; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
 .card { background: #ffffff; border: 1px solid #e5e8eb; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.15s, box-shadow 0.15s; }
 .card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.05); }
-.card .ph { position: relative; width: 100%; height: 180px; background: #f2f4f6; }
+.card .ph { position: relative; width: 100%; height: 180px; background: #f2f4f6 center / cover no-repeat; }
+.card .ph.noimg::after { content: "사진 없음"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #596270; letter-spacing: -0.01em; }
 .card img { width: 100%; height: 100%; object-fit: cover; }
 .card .dd { position: absolute; top: 10px; left: 10px; background: rgba(25,31,40,0.85); backdrop-filter: blur(4px); color: #ffffff; font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 6px; }
 .card .cb { padding: 16px; display: flex; flex-direction: column; flex-grow: 1; }
 .card .nm { font-size: 15px; font-weight: 700; color: #191f28; line-height: 1.4; height: 42px; overflow: hidden; margin-bottom: 6px; }
-.card .cs { font-size: 12px; color: #8b95a1; margin-bottom: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card .cs { font-size: 12px; color: #5c6672; margin-bottom: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .card .cpr { font-size: 18px; font-weight: 800; color: #191f28; margin-top: auto; }
-.card .apsl { font-size: 12px; color: #b0b8c1; text-decoration: line-through; margin-left: 6px; font-weight: 400; }
+.card .apsl { font-size: 12px; color: #6b7684; text-decoration: line-through; margin-left: 6px; font-weight: 400; }
 .badges { display: flex; gap: 5px; margin-top: 10px; flex-wrap: wrap; }
 .bg { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
 .bg.blue { background: #e8f3ff; color: #1b64da; }
