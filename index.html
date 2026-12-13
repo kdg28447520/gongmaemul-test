@@ -438,11 +438,24 @@ render();
 
 // 카드 사진: 무거운 통합 청크(img-*.js)에 있으면 바로, 없으면 물건별 청크(chunks/one/번호.js)를 그때 받아온다.
 // 사진이 없는 물건은 깨진 이미지 대신 '사진 없음' 타일로 남긴다.
-var PHOTO_TILE = 'url(data:image/jpeg;base64,';
+var PHOTO_URLS = {};
+// base64 를 그대로 style 에 넣으면 DOM 이 수 MB 로 불어난다. Blob URL 로 바꿔 짧게 유지한다.
+function photoUrl(no, b64) {
+  if (PHOTO_URLS[no]) return PHOTO_URLS[no];
+  var out = 'data:image/jpeg;base64,' + b64;
+  try {
+    var bin = atob(b64), len = bin.length, arr = new Uint8Array(len);
+    for (var i = 0; i < len; i++) arr[i] = bin.charCodeAt(i);
+    out = URL.createObjectURL(new Blob([arr], { type: 'image/jpeg' }));
+  } catch (e) {}
+  PHOTO_URLS[no] = out;
+  return out;
+}
+function setPhoto(p, no, b64) { p.style.backgroundImage = 'url("' + photoUrl(no, b64) + '")'; p.classList.add('has-photo'); }
 function fillPhotos(root) {
   (root || document).querySelectorAll('.ph[data-no]').forEach(function(p) {
     var no = p.dataset.no, b = (window.IMGMAP || {})[no];
-    if (b) { p.style.backgroundImage = PHOTO_TILE + b + ')'; p.classList.add('has-photo'); return; }
+    if (b) { setPhoto(p, no, b); return; }
     if (p.dataset.nophoto) { p.classList.add('noimg'); return; }
     if (p.dataset.loading) return;
     p.dataset.loading = '1';
@@ -450,7 +463,7 @@ function fillPhotos(root) {
     s.src = 'chunks/one/' + no + '.js';
     s.onload = function() {
       var bb = (window.IMGMAP || {})[no];
-      if (bb) { p.style.backgroundImage = PHOTO_TILE + bb + ')'; p.classList.add('has-photo'); }
+      if (bb) { setPhoto(p, no, bb); }
       else { p.dataset.nophoto = '1'; p.classList.add('noimg'); }
     };
     s.onerror = function() { p.dataset.nophoto = '1'; p.classList.add('noimg'); };
