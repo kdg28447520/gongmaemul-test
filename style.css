@@ -12,7 +12,7 @@ header.top .wrap { display: flex; align-items: center; height: 68px; }
 .hsearch { display: flex; align-items: center; background: #f2f4f6; border: 1px solid #e5e8eb; border-radius: 12px; padding: 4px 6px 4px 14px; flex: 1; max-width: 440px; margin-left: 24px; transition: border-color 0.15s; }
 .hsearch:focus-within { border-color: #3182f6; background: #ffffff; }
 .hsearch input { border: none; background: transparent; font-size: 14px; color: #191f28; width: 100%; outline: none; font-family: inherit; }
-.hsearch .btn2 { background: #3182f6; color: #ffffff; font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+.hsearch .btn2 { background: #1b64da; color: #ffffff; font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
 nav.menu { margin-left: auto; }
 nav.menu a { font-size: 14px; color: #4e5968; font-weight: 600; transition: color 0.15s; }
 nav.menu a:hover { color: #3182f6; }
@@ -26,7 +26,7 @@ nav.menu a:hover { color: #3182f6; }
 .stats a b { color: #191f28; font-weight: 700; margin-left: 4px; }
 .stats a:hover { background: #e5e8eb; color: #191f28; }
 .ctas { display: flex; gap: 10px; }
-.ctas .a1 { background: #3182f6; color: #ffffff; font-size: 14px; font-weight: 700; padding: 11px 22px; border-radius: 12px; transition: background 0.15s; }
+.ctas .a1 { background: #1b64da; color: #ffffff; font-size: 14px; font-weight: 700; padding: 11px 22px; border-radius: 12px; transition: background 0.15s; }
 .ctas .a1:hover { background: #2272eb; }
 .ctas .a2 { background: #f2f4f6; color: #4e5968; font-size: 14px; font-weight: 600; padding: 11px 20px; border-radius: 12px; transition: background 0.15s; }
 .ctas .a2:hover { background: #e5e8eb; color: #191f28; }
@@ -94,16 +94,16 @@ aside select:focus, aside input:focus { border-color: #3182f6; }
 .ad-toss-box .tag { display: inline-flex; align-items: center; gap: 5px; background: #e8f3ff; color: #1b64da; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; margin-bottom: 6px; }
 .ad-toss-box .title { font-size: 16px; font-weight: 800; color: #191f28; }
 .ad-toss-box .desc { font-size: 13px; color: #6b7684; margin-top: 3px; }
-.ad-toss-box .btn { background: #3182f6; color: #ffffff; font-size: 14px; font-weight: 700; padding: 11px 20px; border-radius: 12px; text-decoration: none; white-space: nowrap; transition: background 0.15s; flex-shrink: 0; }
-.ad-toss-box .btn:hover { background: #2272eb; }
+.ad-toss-box .btn { background: #1b64da; color: #ffffff; font-size: 14px; font-weight: 700; padding: 11px 20px; border-radius: 12px; text-decoration: none; white-space: nowrap; transition: background 0.15s; flex-shrink: 0; }
+.ad-toss-box .btn:hover { background: #175cc4; }
 
 /* Bottom Guidebook Banner */
 .ad-bottom-box { background: #ffffff; border: 1px solid #e5e8eb; border-radius: 16px; padding: 32px 24px; margin: 40px 0 60px; text-align: center; }
 .ad-bottom-box .tag { display: inline-flex; align-items: center; gap: 5px; background: #e8f3ff; color: #1b64da; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 6px; margin-bottom: 10px; }
 .ad-bottom-box h3 { font-size: 20px; font-weight: 800; color: #191f28; margin-bottom: 6px; }
 .ad-bottom-box p { font-size: 14px; color: #6b7684; margin-bottom: 20px; }
-.ad-bottom-box .btn { background: #3182f6; color: #ffffff; font-size: 15px; font-weight: 700; padding: 13px 28px; border-radius: 12px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: background 0.15s; }
-.ad-bottom-box .btn:hover { background: #2272eb; }
+.ad-bottom-box .btn { background: #1b64da; color: #ffffff; font-size: 15px; font-weight: 700; padding: 13px 28px; border-radius: 12px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: background 0.15s; }
+.ad-bottom-box .btn:hover { background: #175cc4; }
 
 footer { border-top: 1px solid #e5e8eb; background: #ffffff; padding: 36px 0 48px; font-size: 13px; color: #8b95a1; line-height: 1.6; }
 footer a { color: #4e5968; margin-right: 12px; }

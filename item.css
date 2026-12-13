@@ -41,8 +41,8 @@ table.info tr:last-child th, table.info tr:last-child td { border-bottom: 0; }
 table.info th { width: 34%; color: #8b95a1; font-weight: 600; }
 table.info td { color: #191f28; font-weight: 600; word-break: break-all; }
 
-.blk .btn { display: inline-block; background: #3182f6; color: #ffffff; font-size: 15px; font-weight: 700; padding: 13px 24px; border-radius: 12px; }
-.blk .btn:hover { background: #2272eb; }
+.blk .btn { display: inline-block; background: #1b64da; color: #ffffff; font-size: 15px; font-weight: 700; padding: 13px 24px; border-radius: 12px; }
+.blk .btn:hover { background: #175cc4; }
 
 .note { font-size: 12.5px; color: #8b95a1; line-height: 1.7; margin: 4px 0 20px; }
 
@@ -52,11 +52,10 @@ table.info td { color: #191f28; font-weight: 600; word-break: break-all; }
 .blk .card .ph img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #f2f4f6; }
 .blk .card .ph[data-no] { width: 100%; aspect-ratio: 4 / 3; background: #f2f4f6 center / cover no-repeat; }
 .blk .card .ph.noimg::after { content: "사진 없음"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #596270; }
-.blk .card .cs { color: #5c6672; }
 .blk .card .ph .dd { position: absolute; left: 8px; top: 8px; font-size: 11px; font-weight: 700; color: #ffffff; background: rgba(25, 31, 40, 0.72); border-radius: 6px; padding: 3px 7px; }
 .blk .card .cb { padding: 12px 13px 14px; }
 .blk .card .nm { font-size: 14px; font-weight: 700; color: #191f28; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.blk .card .cs { font-size: 12px; color: #8b95a1; margin-top: 6px; line-height: 1.45; }
+.blk .card .cs { font-size: 12px; color: #5c6672; margin-top: 6px; line-height: 1.45; }
 .blk .card .cpr { font-size: 15px; font-weight: 800; color: #191f28; margin-top: 8px; }
 .blk .card .cpr .apsl { font-size: 11.5px; font-weight: 600; color: #8b95a1; margin-left: 4px; }
 
