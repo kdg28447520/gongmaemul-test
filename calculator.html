@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ko"><head>
 <link rel="canonical" href="https://gongmaemul.co.kr/calculator.html">
 <meta name="robots" content="index, follow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>입찰 총비용 계산기 | 공매물</title><meta name="description" content="온비드 동산 공매 입찰보증금·부가세·운반비까지 더한 총 필요 금액을 계산합니다.">
+<title>입찰 총비용 계산기 | 공매물</title><meta name="description" content="온비드 동산 공매 입찰보증금·부가세·운반비에 대출 이자까지 더한 총 필요 금액을 계산합니다.">
 <link rel="stylesheet" href="style.css"><!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5BX965ZGDG"></script>
 <script>
@@ -25,9 +25,15 @@ gtag('config', 'G-5BX965ZGDG');
 <label>예상 낙찰가 (원)</label><input type="number" id="cBid" placeholder="예: 14000000" min="0">
 <label>운반·인수 예상 비용 (원)</label><input type="number" id="cMove" placeholder="예: 150000" min="0">
 <label class="chk"><input type="checkbox" id="cVat"> 부가세 과세 물건입니다 (낙찰가의 10% 별도)</label>
+<label>대출로 조달할 금액 (원, 선택)</label><input type="number" id="cLoan" placeholder="예: 10000000" min="0">
+<label>연 금리 (%, 선택)</label><input type="number" id="cRate" placeholder="예: 5.0" min="0" step="0.1">
+<label>상환 기간 (개월, 선택)</label><input type="number" id="cMonths" placeholder="예: 36" min="1">
+<label>상환 방식</label><select id="cLoanType"><option value="equal">원리금균등</option><option value="principal">원금균등</option><option value="bullet">만기일시</option></select>
 <div class="calcres" id="cRes">금액을 입력하면 자동으로 계산됩니다.</div>
 </div>
-<section class="blk"><h2>읽는 법</h2><p>입찰보증금은 보통 최저입찰가격의 10%이며, 낙찰되면 대금에 충당되고 떨어지면 돌려받습니다. 잔금은 총 대금에서 보증금을 뺀 금액으로, 공고가 정한 기한 안에 내야 합니다. 동산은 부동산과 달리 원칙적으로 취득세가 붙지 않지만, 건설기계처럼 등록 대상 물건은 예외가 있을 수 있어 원공고와 관할 기관 확인이 필요합니다. 부가세는 공고 기관과 물건 종류에 따라 낙찰가에 포함되기도, 별도이기도 하므로 공고의 대금 조건을 확인하세요.</p></section>
+<section class="blk"><h2>읽는 법</h2><p>입찰보증금은 보통 최저입찰가격의 10%이며, 낙찰되면 대금에 충당되고 떨어지면 돌려받습니다. 잔금은 총 대금에서 보증금을 뺀 금액으로, 공고가 정한 기한 안에 내야 합니다. 부가세는 공고 기관과 물건 종류에 따라 낙찰가에 포함되기도, 별도이기도 하므로 공고의 대금 조건을 확인하세요.</p></section>
+<section class="blk"><h2>취득세와 중개보수는 왜 안 붙나요</h2><p>부동산을 살 때는 취득세와 중개보수(복비)가 총비용의 큰 부분을 차지하지만, 이 사이트가 다루는 동산 공매는 다릅니다. 동산은 부동산과 달리 원칙적으로 취득세가 붙지 않습니다. 다만 건설기계처럼 등록 대상인 물건은 취득 관련 세금과 등록 절차가 따를 수 있어, 해당 물건은 원공고와 관할 기관에서 먼저 확인해야 합니다. 중개보수도 없습니다. 온비드에서 입찰자와 처분 기관이 직접 거래하는 구조라 중개인을 거치지 않기 때문입니다. 그래서 동산 공매의 총비용은 낙찰가, 부가세(과세 물건인 경우), 운반·인수 비용이 중심이고, 여기에 대출을 쓰면 이자가 더해집니다.</p></section>
+<section class="blk"><h2>대출로 잔금을 마련한다면</h2><p>고가 기계나 귀금속처럼 잔금이 큰 물건은 대출 조달을 검토할 수 있습니다. 위 계산기에 대출 금액·연 금리·상환 기간을 넣으면 상환 방식별 월 상환액과 총 이자를 함께 보여줍니다. 원리금균등은 매달 같은 금액을 내는 방식, 원금균등은 원금을 똑같이 나눠 갚아 초반 부담이 크고 총 이자가 가장 적은 방식, 만기일시는 이자만 내다가 만기에 원금을 한 번에 갚는 방식입니다. 거치 기간과 중도상환수수료는 반영하지 않았으니, 실제 조건은 금융기관 상품 설명서로 확인하세요. 잔금 기한 안에 대출 실행이 가능한지도 입찰 전에 먼저 따져야 합니다.</p></section>
 
 </div>
 <footer><div class="wrap">
@@ -45,18 +51,34 @@ function calc(){
  var depo=Math.round(low*0.1);
  var total=bid+vat+move;
  var rest=total-depo;
+ var loan=+document.getElementById('cLoan').value||0;
+ var rate=+document.getElementById('cRate').value||0;
+ var months=+document.getElementById('cMonths').value||0;
+ var ltype=document.getElementById('cLoanType').value;
  var h='';
- if(!low&&!bid){h='금액을 입력하면 자동으로 계산됩니다.';}
+ if(!low&&!bid&&!loan){h='금액을 입력하면 자동으로 계산됩니다.';}
  else{
-  h+='입찰보증금(최저가의 10%): <b>'+fmt(depo)+'</b><br>';
-  h+='예상 낙찰가: '+fmt(bid)+'<br>';
-  if(vat)h+='부가세(10%): '+fmt(vat)+'<br>';
-  if(move)h+='운반·인수: '+fmt(move)+'<br>';
-  h+='총 필요 금액: <b>'+fmt(total)+'</b><br>';
-  h+='낙찰 뒤 낼 잔금(총액 − 보증금): <b>'+fmt(Math.max(rest,0))+'</b>';
+  if(low||bid){
+   h+='입찰보증금(최저가의 10%): <b>'+fmt(depo)+'</b><br>';
+   h+='예상 낙찰가: '+fmt(bid)+'<br>';
+   if(vat)h+='부가세(10%): '+fmt(vat)+'<br>';
+   if(move)h+='운반·인수: '+fmt(move)+'<br>';
+   h+='총 필요 금액: <b>'+fmt(total)+'</b><br>';
+   h+='낙찰 뒤 낼 잔금(총액 − 보증금): <b>'+fmt(Math.max(rest,0))+'</b>';
+  }
+  if(loan>0&&months>0){
+   var r=rate/100/12, n=months, monthly, tint, label;
+   if(ltype==='equal'){monthly=r>0?loan*r/(1-Math.pow(1+r,-n)):loan/n;tint=monthly*n-loan;label='월 상환액(원리금균등)';}
+   else if(ltype==='principal'){monthly=loan/n+loan*r;tint=loan*r*(n+1)/2;label='첫 달 상환액(원금균등)';}
+   else{monthly=loan*r;tint=loan*r*n;label='월 이자(만기일시)';}
+   if(h)h+='<br>';
+   h+='대출 '+fmt(loan)+' · 연 '+rate+'% · '+n+'개월<br>';
+   h+=label+': <b>'+fmt(Math.round(monthly))+'</b><br>';
+   h+='총 이자: <b>'+fmt(Math.round(tint))+'</b> · 총 상환액: '+fmt(Math.round(loan+tint));
+  }
  }
  document.getElementById('cRes').innerHTML=h;
 }
-['cLow','cBid','cMove','cVat'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);document.getElementById(id).addEventListener('change',calc);});
+['cLow','cBid','cMove','cVat','cLoan','cRate','cMonths','cLoanType'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);document.getElementById(id).addEventListener('change',calc);});
 </script>
 </body></html>
